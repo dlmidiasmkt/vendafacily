@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf7f8">
+<title>VendaFacily: venda mais no WhatsApp (protótipo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#fbf7f8; --surface:#fff; --raised:#f6eef1; --border:#efe3e8; --control:#d9cbd1;
+  --text:#1f1418; --muted:#66565d;
+  --accent:#b8336a; --accent-soft:#fdf2f7; --accent-track:#f8dbe8; --accent-ink:#6b1d3e;
+  --zap:#177a42; --zap-press:#10602f; --negative:#a3202a;
+  --r:12px; --pad:1.1rem;
+}
+html{font-size:112.5%} /* 18px: letra-base pensada para quem tem mais idade */
+html[data-letra="grande"]{font-size:125%}
+html[data-letra="maior"]{font-size:137.5%}
+*{box-sizing:border-box;margin:0}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--ground);color:var(--text);line-height:1.45;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,input,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;padding:0 var(--pad) 6.5rem}
+
+/* barra do topo */
+.topo{display:flex;align-items:center;gap:.6rem;height:3.4rem}
+.topo svg{width:1.9rem;height:1.9rem;flex:none}
+.topo .nome-app{font-weight:700;font-size:1.15rem;letter-spacing:-.01em}
+.topo .quem{margin-left:auto;display:flex;align-items:center;gap:.5rem;color:var(--muted);font-size:.9rem}
+.avatar{width:2.3rem;height:2.3rem;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:.95rem;flex:none}
+
+h1{font-size:1.55rem;line-height:1.15;letter-spacing:-.02em;font-weight:700;margin-top:.6rem}
+.sub{color:var(--muted);font-size:.95rem;margin-top:.2rem}
+h2{font-size:1.1rem;font-weight:600;letter-spacing:-.01em}
+
+/* bloco dos pontos (a pergunta da tela) */
+.pontos{background:var(--accent-soft);border-radius:var(--r);padding:1.1rem var(--pad) 1.2rem;margin-top:1rem}
+.pontos .grande{font-size:2.1rem;font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--accent-ink)}
+.pontos .grande small{font-size:1.05rem;font-weight:600;letter-spacing:0;margin-left:.3rem}
+.barra{height:.75rem;border-radius:99px;background:var(--accent-track);margin:.9rem 0 .7rem;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .6s ease}
+.pontos p{font-size:1rem}
+
+.cab-lista{display:flex;align-items:baseline;justify-content:space-between;margin:1.7rem 0 .7rem}
+.cab-lista span{color:var(--muted);font-size:.95rem}
+
+/* cartão da fila */
+.cartao{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1rem;margin-bottom:.8rem;transition:opacity .3s ease}
+.cartao .linha1{display:flex;gap:.85rem;align-items:flex-start}
+.foto{width:4rem;height:4rem;border-radius:10px;background:#fff;border:1px solid var(--border);object-fit:contain;flex:none}
+.cartao .nome{font-size:1.15rem;font-weight:600;line-height:1.25}
+.cartao .motivo{font-size:1rem;margin-top:.15rem}
+.cartao .detalhe{font-size:.9rem;color:var(--muted);margin-top:.15rem}
+.balao{background:var(--raised);border-radius:10px;padding:.75rem .85rem;margin-top:.85rem;font-size:.95rem;white-space:pre-wrap}
+.balao[hidden]{display:none}
+textarea.balao{width:100%;border:1px solid var(--control);min-height:8rem;resize:vertical;display:block}
+.mudar{background:none;border:0;padding:.55rem 0;font-size:.95rem;color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:2.7rem}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:3.1rem;border-radius:10px;border:0;font-weight:600;font-size:1.05rem;cursor:pointer;text-decoration:none;padding:.6rem 1rem;transition:transform .12s ease,background-color .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-zap{background:var(--zap);color:#fff}
+.btn-zap:hover{background:var(--zap-press)}
+.btn-zap svg{width:1.45rem;height:1.45rem;fill:#fff;flex:none}
+.btn-acento{background:var(--accent);color:#fff}
+.btn-acento:hover{background:var(--accent-ink)}
+.btn-linha{background:var(--surface);border:1px solid var(--control);color:var(--text)}
+.btn-linha:hover{background:var(--raised)}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}
+.dupla .btn{min-height:2.75rem;font-size:.98rem;font-weight:500}
+
+.feito{display:flex;align-items:center;gap:.7rem;padding:.9rem 1rem}
+.feito svg{width:1.6rem;height:1.6rem;flex:none;stroke:var(--zap)}
+.feito p{flex:1;font-size:1rem}
+.feito button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;min-height:2.7rem;font-size:.95rem}
+
+/* novidades */
+.novidade{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:1.1rem}
+.novidade img.arte{display:block;width:100%;aspect-ratio:4/5;background:var(--raised)}
+.novidade .corpo{padding:1rem}
+.novidade .corpo p{font-size:.95rem;color:var(--muted);margin:.15rem 0 .9rem}
+.novidade .acoes{display:grid;gap:.6rem}
+
+/* clientes */
+.busca{width:100%;min-height:3.1rem;border:1px solid var(--control);border-radius:10px;padding:0 1rem;background:var(--surface);margin-top:1rem}
+.lista{list-style:none;padding:0;margin-top:.6rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r)}
+.lista li+li{border-top:1px solid #f4ecef}
+.lista button{display:flex;gap:.8rem;align-items:center;width:100%;background:none;border:0;padding:.85rem 1rem;text-align:left;cursor:pointer;min-height:4rem}
+.lista button:hover{background:var(--raised)}
+.lista .n{font-weight:600;font-size:1.02rem}
+.lista .d{font-size:.88rem;color:var(--muted)}
+.etiqueta{display:inline-block;font-size:.78rem;font-weight:500;padding:.1rem .5rem;border-radius:99px;background:#f1eef0;color:#4a3d43;margin-left:.3rem;vertical-align:middle}
+
+/* ajuda */
+.passos{padding-left:1.4rem;margin-top:.8rem;font-size:1.05rem}
+.passos li{margin-bottom:.6rem;padding-left:.2rem}
+.bloco{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem;margin-top:1rem}
+.segmento{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-top:.7rem;background:var(--raised);padding:.3rem;border-radius:12px}
+.segmento button{border:0;background:none;border-radius:9px;min-height:2.9rem;cursor:pointer;font-weight:500}
+.segmento button[aria-pressed="true"]{background:var(--surface);color:var(--accent-ink);font-weight:700}
+.segmento button:nth-child(2){font-size:1.12rem}.segmento button:nth-child(3){font-size:1.25rem}
+
+/* barra de baixo */
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);padding:.35rem .5rem calc(.35rem + env(safe-area-inset-bottom))}
+.nav ul{list-style:none;padding:0;max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem}
+.nav button{width:100%;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.4rem 0;border-radius:12px;font-size:.82rem;font-weight:500;color:var(--muted);cursor:pointer;min-height:3.5rem}
+.nav svg{width:1.45rem;height:1.45rem;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav button[aria-current="page"]{background:var(--accent-soft);color:var(--accent-ink);font-weight:700}
+.nav .bolinha{position:absolute;margin-left:1.3rem;margin-top:-.15rem;min-width:1.2rem;height:1.2rem;border-radius:99px;background:var(--accent);color:#fff;font-size:.7rem;display:grid;place-items:center;font-weight:700}
+.nav li{position:relative;display:flex;justify-content:center}
+
+/* folha de baixo e aviso */
+.veu{position:fixed;inset:0;background:rgba(31,20,24,.45);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility .2s}
+.veu.aberto{opacity:1;visibility:visible;pointer-events:auto}
+.folha{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;background:var(--surface);border-radius:18px 18px 0 0;padding:1.1rem var(--pad) calc(1.2rem + env(safe-area-inset-bottom));max-height:88dvh;overflow:auto;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 -8px 30px rgba(31,20,24,.18);visibility:hidden}
+.folha.aberta{transform:none;visibility:visible}
+.folha .topo-folha{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+.folha .fechar{background:none;border:0;min-height:2.7rem;padding:0 .4rem;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:.98rem}
+.campo{display:block;margin-top:1rem}
+.campo>span{display:block;font-weight:600;margin-bottom:.4rem}
+.campo input[type=text],.campo input[type=tel]{width:100%;min-height:3.1rem;border:1px solid var(--control);border-radius:10px;padding:0 1rem;background:#fff}
+.com-mic{display:flex;gap:.5rem}
+.mic{flex:none;width:3.1rem;min-height:3.1rem;border-radius:10px;border:1px solid var(--control);background:var(--surface);cursor:pointer;display:grid;place-items:center}
+.mic svg{width:1.4rem;height:1.4rem;stroke:var(--accent-ink);fill:none;stroke-width:1.8}
+.mic.ouvindo{background:var(--accent-soft);border-color:var(--accent)}
+.produtos{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.produtos button{border:2px solid var(--border);border-radius:10px;background:#fff;padding:.3rem;cursor:pointer;font-size:.78rem;line-height:1.2;display:flex;flex-direction:column;gap:.2rem;align-items:center}
+.produtos img{width:100%;aspect-ratio:1;object-fit:contain}
+.produtos button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chips button{min-height:2.7rem;padding:0 1rem;border-radius:99px;border:1px solid var(--control);background:#fff;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.aceite{display:flex;gap:.7rem;align-items:flex-start;margin-top:1.1rem;font-size:.98rem}
+.aceite input{width:1.5rem;height:1.5rem;accent-color:var(--accent);flex:none;margin-top:.1rem}
+.envio-lista{list-style:none;padding:0;margin-top:.6rem}
+.envio-lista li{display:flex;align-items:center;gap:.7rem;padding:.6rem 0;border-top:1px solid #f4ecef}
+.envio-lista .n{flex:1;font-weight:600}
+.envio-lista .btn{width:auto;min-height:2.8rem;font-size:.98rem;padding:.4rem 1rem}
+.aviso{position:fixed;left:50%;bottom:6.2rem;transform:translate(-50%,1rem);opacity:0;background:var(--text);color:#fff;padding:.8rem 1.1rem;border-radius:12px;font-size:.95rem;max-width:min(440px,calc(100% - 2rem));transition:.25s;pointer-events:none;box-shadow:0 6px 20px rgba(31,20,24,.25);z-index:20}
+.aviso.ver{opacity:1;transform:translate(-50%,0)}
+.tela[hidden]{display:none}
+.rodape-prototipo{margin-top:2rem;font-size:.8rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topo">
+    <!-- símbolo: balão de conversa com a fila (3 riscos) -->
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 5h20a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H13l-6 5v-5H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="#b8336a"/><path d="M9 11h14M9 14.5h10M9 18h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+    <span class="nome-app">VendaFacily</span>
+    <span class="quem"><span id="quem-nome"></span><span class="avatar" style="background:#f8dbe8;color:#6b1d3e" id="quem-ini"></span></span>
+  </header>
+
+  <main>
+    <section class="tela" id="tela-hoje" aria-labelledby="t-hoje">
+      <h1 id="t-hoje">Hoje</h1>
+      <p class="sub" id="data-hoje"></p>
+      <div class="pontos" id="pontos"></div>
+      <div class="cab-lista"><h2>Para chamar hoje</h2><span id="contagem"></span></div>
+      <div id="fila"></div>
+    </section>
+
+    <section class="tela" id="tela-novidades" aria-labelledby="t-nov" hidden>
+      <h1 id="t-nov">Novidades da semana</h1>
+      <p class="sub">Chegam toda segunda, com a arte pronta e o seu nome.</p>
+      <div id="novidades" style="margin-top:1rem"></div>
+    </section>
+
+    <section class="tela" id="tela-clientes" aria-labelledby="t-cli" hidden>
+      <h1 id="t-cli">Minhas clientes</h1>
+      <p class="sub" id="cli-total"></p>
+      <button class="btn btn-acento" style="margin-top:1rem" id="nova-cliente">Cadastrar cliente</button>
+      <label><span class="sr" style="position:absolute;left:-9999px">Procurar cliente</span><input class="busca" id="busca" type="search" placeholder="Procurar pelo nome"></label>
+      <ul class="lista" id="lista-clientes"></ul>
+    </section>
+
+    <section class="tela" id="tela-ajuda" aria-labelledby="t-aju" hidden>
+      <h1 id="t-aju">Ajuda</h1>
+      <div class="bloco">
+        <h2>Como usar todo dia</h2>
+        <ol class="passos">
+          <li>Abra a tela <strong>Hoje</strong>.</li>
+          <li>Toque no botão verde <strong>Mandar no WhatsApp</strong>.</li>
+          <li>Confira a mensagem e aperte enviar no WhatsApp.</li>
+        </ol>
+        <p class="sub">Leva uns 10 minutos por dia.</p>
+      </div>
+      <div class="bloco">
+        <h2>Tamanho da letra</h2>
+        <div class="segmento" role="group" aria-label="Tamanho da letra">
+          <button data-letra="normal" aria-pressed="true">Normal</button>
+          <button data-letra="grande" aria-pressed="false">Grande</button>
+          <button data-letra="maior" aria-pressed="false">Maior</button>
+        </div>
+      </div>
+      <div class="bloco">
+        <h2>Precisa de uma pessoa?</h2>
+        <p class="sub" style="margin-bottom:.8rem">A gente responde pelo WhatsApp, em horário comercial.</p>
+        <a class="btn btn-zap" id="suporte" target="_blank" rel="noopener"></a>
+      </div>
+      <div class="bloco">
+        <h2>Seu plano</h2>
+        <p style="margin-top:.4rem" id="plano"></p>
+      </div>
+      <p class="rodape-prototipo">Protótipo para demonstração. Clientes e números de exemplo. Ferramenta independente, sem vínculo oficial com nenhuma marca de venda direta.</p>
+    </section>
+  </main>
+</div>
+
+<nav class="nav" aria-label="Telas">
+  <ul>
+    <li><button data-tela="hoje" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="m9 14.5 2 2 4-4"/></svg>Hoje<span class="bolinha" id="bolinha"></span></button></li>
+    <li><button data-tela="novidades"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><circle cx="9" cy="9" r="1.8"/><path d="m20.5 15-4.5-4.5L6 20.5"/></svg>Novidades</button></li>
+    <li><button data-tela="clientes"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></svg>Clientes</button></li>
+    <li><button data-tela="ajuda"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.8"/><path d="M12 17.2v.1"/></svg>Ajuda</button></li>
+  </ul>
+</nav>
+
+<div class="veu" id="veu"></div>
+<div class="folha" id="folha" role="dialog" aria-modal="true" aria-labelledby="folha-titulo"></div>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
