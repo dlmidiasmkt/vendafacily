@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VendaFacily">
+  <path d="M18 6h30a14 14 0 0 1 14 14v18a14 14 0 0 1-14 14H26l-14 10 3-11.5A14 14 0 0 1 4 38V20A14 14 0 0 1 18 6z" fill="#874be1"/>
+  <path d="M15 39l11-11 8 8 13-14" fill="none" stroke="#f5a524" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M38.5 17.5h11v11z" fill="#f5a524" stroke="#f5a524" stroke-width="3" stroke-linejoin="round"/>
+</svg>

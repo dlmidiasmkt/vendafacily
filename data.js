@@ -48,25 +48,25 @@ window.DADOS = {
   /* compras: [código, dias atrás]; aniversario: daqui a N dias; fiado: valor e vencimento em N dias
      conversa: [quem, texto, minutos atrás]  (quem: "ela" ou "eu") */
   clientes: [
-    { id: 1,  nome: "Cida Moraes", etapa: "recompra", gosta: ["perfume"], compras: [["1026", 88]], aceitou: true, naoLidas: 1,
+    { id: 1,  origem: "Indicação", nome: "Cida Moraes", etapa: "recompra", gosta: ["perfume"], compras: [["1026", 88]], aceitou: true, naoLidas: 1,
       conversa: [["eu", "Oi, Cida! Chegou certinho o seu New Moon?", 125000], ["ela", "Chegou sim, estou usando todo dia!", 124000], ["ela", "Oi Lúcia! Tem o Phases New Moon ainda? O meu está acabando", 18]] },
-    { id: 11, nome: "Joana Prado", etapa: "novo", gosta: ["perfume"], compras: [], aceitou: true, naoLidas: 2, novo: true,
+    { id: 11, origem: "Status do WhatsApp", nome: "Joana Prado", etapa: "novo", gosta: ["perfume"], compras: [], aceitou: true, naoLidas: 2, novo: true,
       conversa: [["ela", "Oi! Vi seu status do perfume", 9], ["ela", "Quanto custa aquele rosa?", 8]] },
-    { id: 4,  nome: "Tânia Ribeiro", etapa: "posvenda", gosta: ["rosto"], compras: [["2025", 7]], aceitou: true, naoLidas: 1,
+    { id: 4,  origem: "Instagram", nome: "Tânia Ribeiro", etapa: "posvenda", gosta: ["rosto"], compras: [["2025", 7]], aceitou: true, naoLidas: 1,
       conversa: [["eu", "Oi, Tânia! O Gel Creme FPS 70 chegou certinho? Está gostando?", 50], ["ela", "Amei! Minha irmã quer um também, posso passar seu número?", 35]] },
-    { id: 2,  nome: "Rosana Teixeira", etapa: "negocia", gosta: ["bem-estar"], compras: [["9032A", 29]], aceitou: true, naoLidas: 0, semResposta: 3,
+    { id: 2,  origem: "Indicação", nome: "Rosana Teixeira", etapa: "negocia", gosta: ["bem-estar"], compras: [["9032A", 29]], aceitou: true, naoLidas: 0, semResposta: 3,
       conversa: [["eu", "O Colágeno de Morango sai por R$ 149,90. Posso separar para você?", 4320], ["ela", "Vou ver e te falo", 4300]] },
-    { id: 3,  nome: "Marlene Souza", etapa: "vendido", gosta: ["perfume", "rosto"], compras: [["1013", 2]], aceitou: true, naoLidas: 0, aniversario: 2,
+    { id: 3,  origem: "Loja virtual", nome: "Marlene Souza", etapa: "vendido", gosta: ["perfume", "rosto"], compras: [["1013", 2]], aceitou: true, naoLidas: 0, aniversario: 2,
       conversa: [["ela", "Fechado, quero o Divas Rosê", 2900], ["eu", "Separado! Entrego na quinta.", 2880]] },
-    { id: 6,  nome: "Neide Carvalho", etapa: "vendido", gosta: ["perfume"], compras: [["1032", 20]], aceitou: true, naoLidas: 0, fiado: { valor: 189.90, vence: 0 },
+    { id: 6,  origem: "Grupo da família", nome: "Neide Carvalho", etapa: "vendido", gosta: ["perfume"], compras: [["1032", 20]], aceitou: true, naoLidas: 0, fiado: { valor: 189.90, vence: 0 },
       conversa: [["eu", "Combinado, Neide! Você me paga dia " + new Date().getDate() + ".", 28800]] },
-    { id: 5,  nome: "Graça Lima", etapa: "recompra", gosta: ["bem-estar"], compras: [["9028", 31]], aceitou: true, naoLidas: 0,
+    { id: 5,  origem: "Status do WhatsApp", nome: "Graça Lima", etapa: "recompra", gosta: ["bem-estar"], compras: [["9028", 31]], aceitou: true, naoLidas: 0,
       conversa: [["eu", "Graça, o seu RennoCaps chegou bem?", 37000], ["ela", "Chegou sim, obrigada!", 36900]] },
-    { id: 8,  nome: "Vera Lúcia Alves", etapa: "conversa", gosta: ["perfume"], compras: [["1013", 150]], aceitou: true, naoLidas: 0,
+    { id: 8,  origem: "Indicação", nome: "Vera Lúcia Alves", etapa: "conversa", gosta: ["perfume"], compras: [["1013", 150]], aceitou: true, naoLidas: 0,
       conversa: [["eu", "Vera, que saudade! Chegaram novidades de perfume. Posso te mandar as fotos?", 1500], ["ela", "Pode sim", 1400]] },
-    { id: 9,  nome: "Ivone Pereira", etapa: "posvenda", gosta: ["rosto", "bem-estar"], compras: [["1024", 22]], aceitou: true, naoLidas: 0, conversa: [] },
-    { id: 7,  nome: "Sônia Batista", etapa: "posvenda", gosta: ["rosto"], compras: [["3030", 12]], aceitou: true, naoLidas: 0, conversa: [] },
-    { id: 10, nome: "Célia Andrade", etapa: "conversa", gosta: ["perfume"], compras: [["1026", 55]], aceitou: false, naoLidas: 0, conversa: [] }
+    { id: 9,  origem: "Instagram", nome: "Ivone Pereira", etapa: "posvenda", gosta: ["rosto", "bem-estar"], compras: [["1024", 22]], aceitou: true, naoLidas: 0, conversa: [] },
+    { id: 7,  origem: "Loja virtual", nome: "Sônia Batista", etapa: "posvenda", gosta: ["rosto"], compras: [["3030", 12]], aceitou: true, naoLidas: 0, conversa: [] },
+    { id: 10, origem: "Status do WhatsApp", nome: "Célia Andrade", etapa: "conversa", gosta: ["perfume"], compras: [["1026", 55]], aceitou: false, naoLidas: 0, conversa: [] }
   ],
 
   /* vendas deste mês: [cliente id, código, dias atrás, pago?] — preço e custo vêm do produto */
