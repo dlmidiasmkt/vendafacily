@@ -303,13 +303,17 @@ textarea.balao{width:100%;border:1px solid var(--control);min-height:7rem;resize
 .faixa .numeros small{color:var(--brand-muted)}
 .faixa .numeros div:first-child{background:var(--accent)}
 .faixa .numeros div:first-child dt,.faixa .numeros div:first-child small{color:#ffe3ea}
-.cartao{border-left:6px solid var(--cor-tipo,var(--accent));box-shadow:0 1px 2px rgba(37,17,30,.05)}
+.cartao{box-shadow:0 1px 2px rgba(37,17,30,.05)}
+.cartao .motivo::before,.coluna h3::before{content:"";display:inline-block;width:.65rem;height:.65rem;border-radius:50%;margin-right:.45rem;vertical-align:.05em;background:var(--cor-tipo,var(--accent))}
 .tipo-responder{--cor-tipo:var(--zap)} .tipo-recompra{--cor-tipo:var(--accent)} .tipo-follow{--cor-tipo:var(--et-negocia)}
 .tipo-aniversario{--cor-tipo:var(--gold)} .tipo-posvenda{--cor-tipo:var(--et-conversa)} .tipo-sumida{--cor-tipo:#9a8790} .tipo-cobranca{--cor-tipo:var(--et-negocia)}
 .cartao .motivo{font-weight:600}
 .et-novo{background:#e3ecfe!important;color:#1d4aae!important} .et-conversa{background:#d9f2f5!important;color:#0a5f6d!important} .et-negocia{background:#fdebd0!important;color:#7f4400!important}
 .et-vendido{background:#dcf3e4!important;color:#13663a!important} .et-posvenda{background:#fbe1eb!important;color:#932152!important} .et-recompra{background:var(--accent-soft)!important;color:var(--accent-ink)!important}
-.coluna{border-top:5px solid var(--cor-et);background:var(--surface);border:1px solid var(--border);border-top:5px solid var(--cor-et)}
+.coluna{background:var(--surface);border:1px solid var(--border)}
+.coluna h3::before{background:var(--cor-et)}
+.coluna h3{justify-content:flex-start;gap:.1rem}
+.coluna h3 span{margin-left:auto}
 .coluna h3{color:var(--text)}
 .coluna .card{background:var(--ground)}
 .coluna[data-etapa="novo"]{--cor-et:var(--et-novo)} .coluna[data-etapa="conversa"]{--cor-et:var(--et-conversa)} .coluna[data-etapa="negocia"]{--cor-et:var(--et-negocia)}
@@ -327,7 +331,7 @@ textarea.balao{width:100%;border:1px solid var(--control);min-height:7rem;resize
 .chat-topo select{background:var(--accent-soft)}
 .msg.eu{background:#d9f7e0}
 .passo h2,.bloco h2{color:var(--text)}
-.estudio .passo:first-child{border-top:5px solid var(--accent)}
+
 @media (min-width:1000px){
   .nav{background:var(--brand);border-right:0}
   .nav-marca{color:#fff}

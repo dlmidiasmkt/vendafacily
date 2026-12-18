@@ -1,5 +1,5 @@
 /* VendaFacily: guarda o app no aparelho para abrir rápido e funcionar com internet fraca */
-const VERSAO = "vf-v6";
+const VERSAO = "vf-v7";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(VERSAO).then(c => c.addAll(["./", "index.html", "app.js", "data.js", "manifest.webmanifest"]))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== VERSAO).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
