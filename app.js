@@ -22,6 +22,7 @@
   const meses = d => d >= 60 ? `${Math.round(d / 30)} meses` : `${d} dias`;
   const tempo = m => m < 1 ? "agora" : m < 60 ? `há ${m} min` : m < 1440 ? new Date(Date.now() - m * 60000).toTimeString().slice(0, 5) : m < 2880 ? "ontem" : `há ${Math.floor(m / 1440)} dias`;
   const etapaNome = id => D.etapas.find(e => e.id === id).nome;
+  const pil = id => `<span class="pilula et et-${id}">${etapaNome(id)}</span>`;
   const cli = id => D.clientes.find(c => c.id == id);
   const ultCompra = c => c.compras.length ? c.compras[c.compras.length - 1] : null;
   const codDe = c => c.interesse || (ultCompra(c) || [])[0] || Object.keys(P).find(k => P[k].cat === c.gosta[0]);
@@ -49,9 +50,9 @@
   }
   function vender(c, cod) {
     const p = P[cod];
-    D.vendas.push([c.id, cod, 0, true]); c.compras.push([cod, 0]); C.pontosMes += p.pontos;
-    c.conversa.push(["sistema", `Venda registrada: ${p.nome}, ${brl(p.preco)} (+${p.pontos} pontos)`, 0]);
-    mover(c, "vendido"); aviso(`Venda de ${brl(p.preco)} registrada. Você ganhou ${brl(p.preco - p.custo)} e ${p.pontos} pontos.`);
+    D.vendas.push([c.id, cod, 0, true]); c.compras.push([cod, 0]);
+    c.conversa.push(["sistema", `Venda anotada: ${p.nome}, ${brl(p.preco)}`, 0]);
+    mover(c, "vendido"); aviso(`Venda anotada. Vamos lembrar você de oferecer de novo à ${primeiro(c.nome)} em ${p.dura - 5} dias.`);
   }
 
   /* ---------- Início ---------- */
@@ -71,7 +72,7 @@
         msg: `Oi, ${pn}! Aqui é a ${L}. Consegui segurar o ${p.nome} para você até amanhã. Quer que eu separe?` });
       else if (c.aniversario != null && c.aniversario <= 3) itens.push({ c, p, ordem: 2, tipo: "aniversario", motivo: `Faz aniversário ${quandoTxt(c.aniversario)}`, detalhe: `Dia ${dataCurta(emDias(c.aniversario))}`,
         msg: `Oi, ${pn}! Aqui é a ${L}. Vi que seu aniversário está chegando e já quero te desejar tudo de bom! Se quiser se dar um presente, separei umas sugestões que combinam com você. Posso te mandar?` });
-      else if (uc && uc[1] >= pu.dura - 5 && uc[1] <= pu.dura + 30) itens.push({ c, p: pu, ordem: 1, tipo: "recompra", pontos: pu.pontos, motivo: `O ${pu.nome} dela deve estar acabando`, detalhe: `Comprou há ${uc[1]} dias · vale ${pu.pontos} pontos`,
+      else if (uc && uc[1] >= pu.dura - 5 && uc[1] <= pu.dura + 30) itens.push({ c, p: pu, ordem: 1, tipo: "recompra", pontos: pu.pontos, motivo: `O ${pu.nome} dela deve estar acabando`, detalhe: `Comprou há ${uc[1]} dias`,
         msg: `Oi, ${pn}! Tudo bem? Aqui é a ${L}. Faz uns ${meses(uc[1])} que você levou o ${pu.nome} e ele já deve estar no finzinho. Quer que eu separe outro? Sai por ${brl(pu.preco)}.` });
       else if (uc && uc[1] === 7) itens.push({ c, p: pu, ordem: 3, tipo: "posvenda", motivo: `Recebeu o ${pu.nome} há 7 dias`, detalhe: "Pergunte se gostou e peça uma indicação",
         msg: `Oi, ${pn}! Aqui é a ${L}. O ${pu.nome} chegou certinho? Está gostando? Se tiver alguma amiga que também ia gostar, me indica que eu cuido dela com o mesmo carinho.` });
@@ -85,24 +86,24 @@
   function desenharInicio() {
     const h = hoje.getHours(), saud = h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
     $("#t-ini").textContent = `${saud}, ${C.nome}`;
-    const vendas = D.vendas.map(([id, cod, , pago]) => ({ p: P[cod], pago }));
-    const total = vendas.reduce((s, v) => s + v.p.preco, 0), lucro = vendas.reduce((s, v) => s + v.p.preco - v.p.custo, 0);
-    const receber = vendas.filter(v => !v.pago).reduce((s, v) => s + v.p.preco, 0);
     const esperando = D.clientes.filter(c => c.naoLidas).length;
+    const negoc = D.clientes.filter(c => c.etapa === "negocia"), emJogo = negoc.reduce((s, c) => s + prodDe(c).preco, 0);
+    const recomprar = D.clientes.filter(c => c.etapa === "recompra").length;
+    const receber = D.clientes.filter(c => c.fiado).reduce((s, c) => s + c.fiado.valor, 0);
     $("#numeros").innerHTML = `
-      <div><dt>Vendido este mês</dt><dd>${brl(total)}</dd><small>${vendas.length} vendas</small></div>
-      <div><dt>Seu lucro</dt><dd style="color:var(--zap)">${brl(lucro)}</dd><small>preço menos o seu custo</small></div>
-      <div><dt>A receber</dt><dd>${brl(receber)}</dd><small>${receber ? "vence hoje" : "nada pendente"}</small></div>
-      <div><dt>Esperando resposta</dt><dd>${esperando}</dd><small>${esperando === 1 ? "conversa" : "conversas"}</small></div>`;
+      <div><dt>Esperando resposta</dt><dd>${esperando}</dd><small>${esperando === 1 ? "conversa" : "conversas"}</small></div>
+      <div><dt>Em negociação</dt><dd>${brl(emJogo)}</dd><small>${negoc.length} ${negoc.length === 1 ? "cliente" : "clientes"}</small></div>
+      <div><dt>Para recomprar</dt><dd>${recomprar}</dd><small>${recomprar === 1 ? "cliente" : "clientes"} com produto acabando</small></div>
+      <div><dt>Fiado a receber</dt><dd>${brl(receber)}</dd><small>${receber ? "combinado para hoje" : "nada pendente"}</small></div>`;
     HOJE = montarHoje().filter(i => !adiados.has(i.key));
     const feitas = HOJE.filter(i => feitos.has(i.key)).length;
     $("#contagem").textContent = feitas ? `${feitas} de ${HOJE.length} feitas` : `${HOJE.length} tarefas`;
     const rest = HOJE.length - feitas; $("#b-inicio").textContent = rest; $("#b-inicio").hidden = !rest;
     $("#lista-hoje").innerHTML = HOJE.map(i => feitos.has(i.key) ? `
       <article class="cartao feito" data-k="${i.key}">${CHECK}<p>${esc(primeiro(i.c.nome))}: feito.</p><button data-acao="desfazer">Desfazer</button></article>` : `
-      <article class="cartao" data-k="${i.key}">
+      <article class="cartao tipo-${i.tipo}" data-k="${i.key}">
         <div class="linha1">${i.abrir ? av(i.c, "g") : `<img class="foto" src="${i.p.img}" alt="${esc(i.p.nome)}" loading="lazy">`}
-          <div><div class="nome">${esc(i.c.nome)} <span class="pilula acento">${etapaNome(i.c.etapa)}</span></div><div class="motivo">${esc(i.motivo)}</div><div class="detalhe">${esc(i.detalhe)}</div></div></div>
+          <div><div class="nome">${esc(i.c.nome)} ${pil(i.c.etapa)}</div><div class="motivo">${esc(i.motivo)}</div><div class="detalhe">${esc(i.detalhe)}</div></div></div>
         ${i.abrir ? `<button class="btn btn-zap" style="margin-top:.9rem" data-acao="abrir">${ZAP}Responder</button>` : `
         <div class="balao" data-ver>${esc(i.msg)}</div>
         <textarea class="balao" data-editar hidden aria-label="Mensagem para ${esc(primeiro(i.c.nome))}">${esc(i.msg)}</textarea>
@@ -110,14 +111,6 @@
         <button class="btn btn-zap" data-acao="enviar">${ZAP}Mandar no WhatsApp</button>
         <div class="dupla"><button class="btn btn-linha" data-acao="feito">Já falei</button><button class="btn btn-linha" data-acao="amanha">Amanhã</button></div>`}
       </article>`).join("") || `<p class="bloco">Tudo em dia por hoje. Que tal mandar um criativo novo?</p>`;
-    const falta = Math.max(0, C.meta - C.pontosMes), mes = hoje.toLocaleDateString("pt-BR", { month: "long" });
-    let soma = 0; const nomes = [];
-    for (const i of HOJE.filter(i => i.tipo === "recompra" && !feitos.has(i.key))) { if (soma >= falta) break; soma += i.pontos; nomes.push(`a ${primeiro(i.c.nome)}`); }
-    const dica = soma >= falta && nomes.length ? `Se ${nomes.join(" e ")} ${nomes.length > 1 ? "comprarem" : "comprar"} de novo, você passa dos ${C.meta}.` : "Mande um criativo para completar.";
-    $("#pontos").innerHTML = falta ? `<div class="grande">${falta}<small>pontos</small></div><p style="margin-top:.3rem">faltam para ficar ativa em ${mes}.</p>
-      <div class="barra" role="progressbar" aria-label="Pontos do mês" aria-valuemin="0" aria-valuemax="${C.meta}" aria-valuenow="${C.pontosMes}"><i style="width:${Math.min(100, C.pontosMes / C.meta * 100)}%"></i></div>
-      <p class="sub" style="margin:0">Você tem ${C.pontosMes} de ${C.meta}. ${dica}</p>`
-      : `<div class="grande">${C.pontosMes}<small>pontos</small></div><p style="margin-top:.3rem">Você está ativa em ${mes}.</p><div class="barra"><i style="width:100%"></i></div>`;
     const cont = D.etapas.map(e => [e, D.clientes.filter(c => c.etapa === e.id).length]), max = Math.max(...cont.map(x => x[1]), 1);
     $("#resumo-funil").innerHTML = `<h2>Seu funil agora</h2><ul class="mini-funil">${cont.map(([e, n]) => `<li><span>${e.nome}</span><span class="tr"><i style="width:${n / max * 100}%"></i></span><b>${n}</b></li>`).join("")}</ul>
       <button class="btn btn-linha" style="margin-top:.8rem" data-ir="funil">Ver o funil</button>`;
@@ -146,7 +139,7 @@
     $("#b-conversas").textContent = nl; $("#b-conversas").hidden = !nl;
     $("#lista-conversas").innerHTML = lista.map(c => {
       const u = [...c.conversa].reverse().find(m => m[0] !== "sistema");
-      return `<li><button data-c="${c.id}" aria-current="${chatAberto === c.id}">${av(c)}<span class="meio"><span class="n">${esc(c.nome)} <span class="pilula acento">${etapaNome(c.etapa)}</span></span><span class="ult">${u[0] === "eu" ? "Você: " : ""}${esc(u[1])}</span></span>
+      return `<li><button data-c="${c.id}" aria-current="${chatAberto === c.id}">${av(c)}<span class="meio"><span class="n">${esc(c.nome)} ${pil(c.etapa)}</span><span class="ult">${u[0] === "eu" ? "Você: " : ""}${esc(u[1])}</span></span>
         <span class="lado">${tempo(u[2])}${c.naoLidas ? `<span class="naolida">${c.naoLidas}</span>` : ""}</span></button></li>`;
     }).join("");
     if (chatAberto) desenharChat(); else $("#chat").innerHTML = `<div class="vazio-chat"><p>Escolha uma conversa.<br>As novas aparecem aqui sozinhas.</p></div>`;
@@ -187,12 +180,12 @@
   $("#chat").addEventListener("keydown", e => { if (e.target.id === "caixa-texto" && e.key === "Enter" && !e.shiftKey && !ehToque) { e.preventDefault(); $("#chat form").requestSubmit(); } });
   function folhaVendi(c) {
     let cod = codDe(c);
-    abrirFolha(`<div class="topo-folha"><h2 id="folha-titulo">Registrar venda para ${esc(primeiro(c.nome))}</h2><button class="fechar" data-fechar>Fechar</button></div>
+    abrirFolha(`<div class="topo-folha"><h2 id="folha-titulo">Anotar venda da ${esc(primeiro(c.nome))}</h2><button class="fechar" data-fechar>Fechar</button></div>
       <p class="sub">Toque no produto que ela levou.</p>
       <div class="produtos" role="group" aria-label="Produto vendido">${Object.entries(P).map(([k, p]) => `<button type="button" data-cod="${k}" aria-pressed="${k === cod}"><img src="${p.img}" alt="">${esc(p.nome)}</button>`).join("")}</div>
       <p style="margin-top:1rem" id="vendi-resumo"></p>
-      <button class="btn btn-acento" style="margin-top:1rem" data-confirmar>Registrar venda</button>`);
-    const resumo = () => { const p = P[cod]; $("#vendi-resumo").innerHTML = `<b>${brl(p.preco)}</b> · seu lucro <b style="color:var(--zap)">${brl(p.preco - p.custo)}</b> · ${p.pontos} pontos`; };
+      <p class="sub">A venda oficial e os pontos aparecem no seu painel Jan Rosê.</p><button class="btn btn-acento" style="margin-top:1rem" data-confirmar>Anotar venda</button>`);
+    const resumo = () => { const p = P[cod]; $("#vendi-resumo").innerHTML = `<b>${brl(p.preco)}</b> · volta para a sua lista de recompra em ${p.dura - 5} dias`; };
     resumo();
     $("#folha").onclick = e => {
       if (e.target.closest("[data-fechar]")) { fecharFolha(); return tudo(); }
@@ -264,7 +257,7 @@
     const W = 1080, H = status ? 1920 : 1350, cenaH = status ? 930 : 800, pedTopo = status ? 760 : 680, esc2 = status ? 2.05 : 1.8;
     await Promise.all([document.fonts.load("64px 'Archivo Black'"), document.fonts.load("700 40px 'DM Sans'"), document.fonts.load("400 34px 'DM Sans'")]);
     const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const g = cv.getContext("2d");
-    g.fillStyle = "#fff8fb"; g.fillRect(0, 0, W, H);
+    g.fillStyle = "#fbf9f6"; g.fillRect(0, 0, W, H);
     /* cenário: pedestal da frente (x 890, topo 392 na imagem de 1456x819) posto no centro; escala grande o bastante para cobrir tudo */
     const cena = await carregar("img/cena.webp"), sw = cena.width * esc2, sh = cena.height * esc2;
     g.save(); g.beginPath(); g.rect(0, 0, W, cenaH); g.clip(); g.drawImage(cena, 540 - 890 * esc2, pedTopo - 392 * esc2, sw, sh); g.restore();
@@ -276,22 +269,22 @@
     /* selo */
     const topoSelo = status ? 250 : 56;
     g.font = "700 30px 'DM Sans'"; const sl = ob.selo.toUpperCase(), lsl = g.measureText(sl).width + 56;
-    pilula(g, 64, topoSelo, lsl, 60, "#b8336a"); g.fillStyle = "#fff"; g.fillText(sl, 92, topoSelo + 40);
+    pilula(g, 64, topoSelo, lsl, 60, "#874be1"); g.fillStyle = "#fff"; g.fillText(sl, 92, topoSelo + 40);
     /* texto: título, apoio, preço, botão e assinatura, um abaixo do outro */
     const M = 70, larg = W - 2 * M;
     let y = cenaH + (status ? 120 : 86);
-    g.fillStyle = "#2a0f1c"; g.font = `${status ? 84 : 70}px 'Archivo Black'`;
+    g.fillStyle = "#24133a"; g.font = `${status ? 84 : 70}px 'Archivo Black'`;
     for (const l of quebrar(g, ob.titulos[o.t], larg).slice(0, 2)) { g.fillText(l, M, y); y += status ? 94 : 80; }
-    g.fillStyle = "#5a4650"; g.font = `400 ${status ? 38 : 31}px 'DM Sans'`; y += status ? 6 : 0;
+    g.fillStyle = "#56486a"; g.font = `400 ${status ? 38 : 31}px 'DM Sans'`; y += status ? 6 : 0;
     const apoio = status ? `${p.nome}${p.tam ? " " + p.tam : ""}. ${p.beneficio}` : `${p.nome}${p.tam ? " " + p.tam : ""}`;
     for (const l of quebrar(g, apoio, larg).slice(0, status ? 2 : 1)) { g.fillText(l, M, y); y += status ? 52 : 42; }
-    if (o.preco) { y += status ? 58 : 46; g.fillStyle = "#b8336a"; g.font = `${status ? 80 : 60}px 'Archivo Black'`; g.fillText(brl(p.preco), M, y); }
+    if (o.preco) { y += status ? 58 : 46; g.fillStyle = "#6c33c8"; g.font = `${status ? 80 : 60}px 'Archivo Black'`; g.fillText(brl(p.preco), M, y); }
     const ctaH = status ? 112 : 96, ctaY = y + (status ? 50 : 34);
     g.font = `700 ${status ? 42 : 37}px 'DM Sans'`; const ctw = g.measureText(o.cta).width;
     pilula(g, M, ctaY, ctw + 186, ctaH, "#1f9e4f");
     if (ZAP_D) { g.save(); g.translate(M + 40, ctaY + ctaH / 2 - 25); g.scale(50 / 24, 50 / 24); g.fillStyle = "#fff"; g.fill(new Path2D(ZAP_D)); g.restore(); }
     g.fillStyle = "#fff"; g.fillText(o.cta, M + 118, ctaY + ctaH / 2 + 13);
-    g.fillStyle = "#7d6a73"; g.font = `500 ${status ? 30 : 26}px 'DM Sans'`;
+    g.fillStyle = "#6f6380"; g.font = `500 ${status ? 30 : 26}px 'DM Sans'`;
     g.fillText(`${C.nome} · ${C.whatsapp} · Consultora Independente`, M, ctaY + ctaH + (status ? 66 : 54));
     console.assert(ctaY + ctaH + (status ? 66 : 54) <= (status ? 1660 : H - 30), "criativo passou da margem segura", o.cod, o.f);
     return cv;
@@ -344,7 +337,7 @@
     const lista = D.clientes.filter(c => sem(c.nome).includes(q)).sort((a, b) => a.nome.localeCompare(b.nome));
     $("#cli-total").textContent = `${D.clientes.length} clientes cadastradas`;
     $("#lista-clientes").innerHTML = lista.map(c => { const uc = ultCompra(c);
-      return `<li><button data-c="${c.id}">${av(c)}<span class="meio"><span class="n">${esc(c.nome)}</span> <span class="pilula acento">${etapaNome(c.etapa)}</span>${c.aceitou ? "" : ' <span class="pilula">não quer novidades</span>'}<br>
+      return `<li><button data-c="${c.id}">${av(c)}<span class="meio"><span class="n">${esc(c.nome)}</span> ${pil(c.etapa)}${c.aceitou ? "" : ' <span class="pilula">não quer novidades</span>'}<br>
         <span class="d">${uc ? `${esc(P[uc[0]].nome)} há ${uc[1]} dias` : "Ainda não comprou"}</span></span></button></li>`; }).join("") || `<li style="padding:1rem">Nenhuma cliente com esse nome.</li>`;
   }
   $("#busca").addEventListener("input", desenharClientes);
@@ -353,8 +346,8 @@
     const total = D.vendas.filter(v => v[0] === c.id).reduce((s, v) => s + P[v[1]].preco, 0);
     const prox = uc ? Math.max(0, P[uc[0]].dura - 5 - uc[1]) : null;
     abrirFolha(`<div class="topo-folha"><h2 id="folha-titulo">${esc(c.nome)}</h2><button class="fechar" data-fechar>Fechar</button></div>
-      <p><span class="pilula acento">${etapaNome(c.etapa)}</span> · gosta de ${esc(c.gosta.join(" e "))}</p>
-      ${uc ? `<div class="linha1" style="margin-top:.9rem;align-items:center"><img class="foto" src="${P[uc[0]].img}" alt="${esc(P[uc[0]].nome)}"><div><b>${esc(P[uc[0]].nome)}</b><div class="sub" style="margin:0">Comprou há ${uc[1]} dias · ${brl(total)} em compras este mês</div></div></div>
+      <p>${pil(c.etapa)} · gosta de ${esc(c.gosta.join(" e "))}</p>
+      ${uc ? `<div class="linha1" style="margin-top:.9rem;align-items:center"><img class="foto" src="${P[uc[0]].img}" alt="${esc(P[uc[0]].nome)}"><div><b>${esc(P[uc[0]].nome)}</b><div class="sub" style="margin:0">Comprou há ${uc[1]} dias · ${brl(total)} com você este mês</div></div></div>
       <p style="margin-top:.9rem">${!c.aceitou ? "Ela pediu para não receber novidades. Só aparece para assuntos dela." : prox === 0 ? "Já está na hora de oferecer de novo." : `O VendaFacily lembra você de chamar a ${esc(primeiro(c.nome))} em ${prox} dias, no dia ${dataCurta(emDias(prox))}.`}</p>` : `<p style="margin-top:.8rem">Ainda não comprou. Interesse: ${esc(prodDe(c).nome)}.</p>`}
       <button class="btn btn-zap" style="margin-top:1rem" data-conversa>${ZAP}Abrir conversa</button>`);
     $("#folha").onclick = e2 => { if (e2.target.closest("[data-fechar]")) fecharFolha(); if (e2.target.closest("[data-conversa]")) { fecharFolha(); irPara("conversas"); abrirChat(c.id); } };
@@ -417,6 +410,10 @@
   let letraSalva = "normal"; try { letraSalva = localStorage.getItem("vendafacily-letra") || "normal"; } catch (_) {}
   aplicarLetra(letraSalva);
   $(".segmento").addEventListener("click", e => { const b = e.target.closest("[data-letra]"); if (b) aplicarLetra(b.dataset.letra); });
+  function aplicarTema(t) { document.documentElement.dataset.tema = t; try { localStorage.setItem("vendafacily-tema", t); } catch (_) {} $$(".temas button").forEach(b => b.setAttribute("aria-pressed", b.dataset.tema === t)); }
+  let temaSalvo = "berinjela"; try { temaSalvo = localStorage.getItem("vendafacily-tema") || "berinjela"; } catch (_) {}
+  aplicarTema(temaSalvo);
+  $(".temas").addEventListener("click", e => { const b = e.target.closest("[data-tema]"); if (b) aplicarTema(b.dataset.tema); });
   /* instalar como app (Android, Windows, Mac: Chrome/Edge; iPhone: instrução) */
   let pedidoInstalar = null;
   const instalado = matchMedia("(display-mode: standalone)").matches || navigator.standalone;

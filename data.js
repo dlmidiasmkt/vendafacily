@@ -39,7 +39,7 @@ window.DADOS = {
     ["Chegou mensagem de um número novo", "Novo contato"],
     ["Você respondeu a cliente", "Conversando"],
     ["Você mandou preço, catálogo ou criativo", "Negociando"],
-    ["Você tocou em \"Vendi\"", "Vendido (soma na venda e nos pontos)"],
+    ["Você tocou em \"Vendi\"", "Vendido (marca a data da próxima recompra)"],
     ["Passaram 7 dias da venda", "Pós-venda (pergunta se gostou)"],
     ["O produto dela está acabando", "Recompra (volta para a lista de hoje)"],
     ["3 dias sem resposta em Negociando", "Lembrete na lista de hoje"]

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fbf7f8">
+<meta name="theme-color" content="#24133a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icones/icone-192.png">
 <link rel="apple-touch-icon" href="icones/icone-180.png">
@@ -14,12 +14,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Archivo+Black&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ground:#fbf7f8; --surface:#fff; --raised:#f6eef1; --border:#efe3e8; --control:#d9cbd1;
-  --text:#1f1418; --muted:#66565d;
-  --accent:#b8336a; --accent-soft:#fdf2f7; --accent-track:#f8dbe8; --accent-ink:#6b1d3e;
-  --zap:#177a42; --zap-press:#10602f; --zap-soft:#e7f5ec; --aviso:#8a4b00; --aviso-soft:#fff4e0;
-  --r:12px; --pad:1.1rem;
+:root,html[data-tema="berinjela"]{
+  --ground:#fbf9f6; --surface:#fff; --raised:#f4eef9; --border:#e9e0f1; --control:#d4c6e3;
+  --text:#24133a; --muted:#625573;
+  --brand:#24133a; --brand-2:#3a2458; --brand-muted:#cbbbe8;
+  --accent:#874be1; --accent-press:#6c33c8; --accent-soft:#f2eafd; --accent-track:#ddcbf8; --accent-ink:#4c2391;
+  --gold:#f5a524; --gold-soft:#fff3dc;
+  --zap:#16843f; --zap-press:#0f6a31; --zap-soft:#e2f6e8; --aviso:#8a4b00; --aviso-soft:#fff1d9;
+  --et-novo:#3d7bf0; --et-conversa:#0f9fb5; --et-negocia:#ef8f12; --et-vendido:#1f9d55; --et-posvenda:#d6407a; --et-recompra:#874be1;
+  --r:14px; --pad:1.1rem;
+}
+html[data-tema="ameixa"]{
+  --ground:#fff6f2; --raised:#fcebe6; --border:#f2ddd6; --control:#e2c9c1; --text:#25111e; --muted:#6c5560;
+  --brand:#2d0e2b; --brand-2:#47173f; --brand-muted:#dcbfd3;
+  --accent:#e8335f; --accent-press:#c41f4b; --accent-soft:#ffe3ea; --accent-track:#ffc9d6; --accent-ink:#8f1739; --et-recompra:#e8335f;
+}
+html[data-tema="esmeralda"]{
+  --ground:#f2faf6; --raised:#e2f2eb; --border:#d1e7dd; --control:#b6d6c8; --text:#0f241e; --muted:#4d655c;
+  --brand:#0c3a31; --brand-2:#145244; --brand-muted:#a8d8c8;
+  --accent:#e9476a; --accent-press:#cc2f52; --accent-soft:#ffe5eb; --accent-track:#ffc8d4; --accent-ink:#981c39;
 }
 html{font-size:112.5%}
 html[data-letra="grande"]{font-size:125%}
@@ -38,7 +51,7 @@ a{color:inherit}
 .marca{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;letter-spacing:-.02em}
 .marca svg{width:1.85rem;height:1.85rem;flex:none}
 .topo .direita{margin-left:auto;display:flex;align-items:center;gap:.5rem}
-.zap-status{display:flex;align-items:center;gap:.35rem;font-size:.82rem;color:var(--zap);font-weight:600;background:var(--zap-soft);border-radius:99px;padding:.25rem .65rem;border:0;cursor:pointer;min-height:2rem}
+.zap-status{display:flex;align-items:center;gap:.35rem;font-size:.82rem;color:#0c5a29;font-weight:600;background:var(--zap-soft);border-radius:99px;padding:.25rem .65rem;border:0;cursor:pointer;min-height:2rem}
 .zap-status i{width:.5rem;height:.5rem;border-radius:50%;background:#1fa855}
 .btn-ajustes{border:1px solid var(--control);background:var(--surface);border-radius:10px;min-height:2.5rem;padding:0 .7rem;cursor:pointer;font-size:.9rem;font-weight:500;display:flex;gap:.35rem;align-items:center}
 .btn-ajustes svg{width:1.15rem;height:1.15rem;stroke:currentColor;fill:none;stroke-width:1.8}
@@ -174,7 +187,7 @@ textarea.balao{width:100%;border:1px solid var(--control);min-height:7rem;resize
 .formato button[aria-pressed="true"],.segmento button[aria-pressed="true"]{background:var(--surface);color:var(--accent-ink);font-weight:800}
 
 /* Clientes */
-.busca{width:100%;min-height:3.1rem;border:1px solid var(--control);border-radius:10px;padding:0 1rem;background:var(--surface);margin-top:.8rem}
+.busca{width:100%;min-height:3.1rem;border:1px solid var(--control);border-radius:10px;padding:0 1rem;background:var(--surface);margin-bottom:.7rem}
 .lista{list-style:none;padding:0;margin-top:.6rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r)}
 .lista li+li{border-top:1px solid #f4ecef}
 .lista button{display:flex;gap:.8rem;align-items:center;width:100%;background:none;border:0;padding:.8rem 1rem;text-align:left;cursor:pointer;min-height:4rem}
@@ -255,7 +268,7 @@ textarea.balao{width:100%;border:1px solid var(--control);min-height:7rem;resize
   .nav button:hover{background:var(--raised)}
   .nav .bolinha{position:static;margin-left:auto}
   #tela-inicio{display:grid;grid-template-columns:minmax(0,1fr) 360px;column-gap:2.2rem;align-items:start}
-  #tela-inicio>.topo-tela,#tela-inicio>.numeros{grid-column:1/-1}
+  #tela-inicio>.faixa{grid-column:1/-1}
   #tela-inicio>.lado{grid-column:2;grid-row:3/span 2;position:sticky;top:1rem}
   #tela-inicio>.cab,#tela-inicio>#lista-hoje{grid-column:1}
   #lista-hoje{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
@@ -276,6 +289,109 @@ textarea.balao{width:100%;border:1px solid var(--control);min-height:7rem;resize
   .folha.aberta{transform:translate(-50%,-50%);opacity:1}
   .aviso{bottom:2rem;left:calc(50% + 125px)}
 }
+
+/* ===== visual v3: faixa de cor, tarefas com cor por tipo, funil colorido ===== */
+.btn-acento:hover{background:var(--accent-press)}
+.marca svg path:first-child{fill:var(--accent)}
+.faixa{background:var(--brand);color:#fff;border-radius:20px;padding:1.3rem 1.2rem 1.2rem;margin-top:.5rem}
+.faixa h1{color:#fff;margin:0}
+.faixa .sub{color:var(--brand-muted)}
+.faixa .numeros{background:transparent;border:0;gap:.55rem;margin-top:1rem}
+.faixa .numeros div{background:var(--brand-2);border-radius:14px;padding:.8rem .9rem}
+.faixa .numeros dt{color:var(--brand-muted)}
+.faixa .numeros dd{color:#fff}
+.faixa .numeros small{color:var(--brand-muted)}
+.faixa .numeros div:first-child{background:var(--accent)}
+.faixa .numeros div:first-child dt,.faixa .numeros div:first-child small{color:#ffe3ea}
+.cartao{border-left:6px solid var(--cor-tipo,var(--accent));box-shadow:0 1px 2px rgba(37,17,30,.05)}
+.tipo-responder{--cor-tipo:var(--zap)} .tipo-recompra{--cor-tipo:var(--accent)} .tipo-follow{--cor-tipo:var(--et-negocia)}
+.tipo-aniversario{--cor-tipo:var(--gold)} .tipo-posvenda{--cor-tipo:var(--et-conversa)} .tipo-sumida{--cor-tipo:#9a8790} .tipo-cobranca{--cor-tipo:var(--et-negocia)}
+.cartao .motivo{font-weight:600}
+.et-novo{background:#e3ecfe!important;color:#1d4aae!important} .et-conversa{background:#d9f2f5!important;color:#0a5f6d!important} .et-negocia{background:#fdebd0!important;color:#7f4400!important}
+.et-vendido{background:#dcf3e4!important;color:#13663a!important} .et-posvenda{background:#fbe1eb!important;color:#932152!important} .et-recompra{background:var(--accent-soft)!important;color:var(--accent-ink)!important}
+.coluna{border-top:5px solid var(--cor-et);background:var(--surface);border:1px solid var(--border);border-top:5px solid var(--cor-et)}
+.coluna h3{color:var(--text)}
+.coluna .card{background:var(--ground)}
+.coluna[data-etapa="novo"]{--cor-et:var(--et-novo)} .coluna[data-etapa="conversa"]{--cor-et:var(--et-conversa)} .coluna[data-etapa="negocia"]{--cor-et:var(--et-negocia)}
+.coluna[data-etapa="vendido"]{--cor-et:var(--et-vendido)} .coluna[data-etapa="posvenda"]{--cor-et:var(--et-posvenda)} .coluna[data-etapa="recompra"]{--cor-et:var(--et-recompra)}
+.coluna.sobre{background:var(--accent-soft)}
+.mini-funil li:nth-child(1) i{background:var(--et-novo)} .mini-funil li:nth-child(2) i{background:var(--et-conversa)} .mini-funil li:nth-child(3) i{background:var(--et-negocia)}
+.mini-funil li:nth-child(4) i{background:var(--et-vendido)} .mini-funil li:nth-child(5) i{background:var(--et-posvenda)} .mini-funil li:nth-child(6) i{background:var(--et-recompra)}
+.painel-jr{background:var(--gold-soft);border:1px solid #f1d49b;border-radius:var(--r);padding:1.1rem;margin-top:1rem}
+.painel-jr p{font-size:.92rem;color:#5c4520;margin:.3rem 0 .8rem}
+.temas{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.7rem}
+.temas button{border:2px solid var(--border);border-radius:12px;background:var(--surface);padding:.55rem;cursor:pointer;font-weight:600;font-size:.9rem;display:flex;flex-direction:column;gap:.4rem;align-items:center}
+.temas button[aria-pressed="true"]{border-color:var(--accent)}
+.temas i{display:flex;width:100%;height:1.6rem;border-radius:8px;overflow:hidden}
+.temas i b{flex:1}
+.chat-topo select{background:var(--accent-soft)}
+.msg.eu{background:#d9f7e0}
+.passo h2,.bloco h2{color:var(--text)}
+.estudio .passo:first-child{border-top:5px solid var(--accent)}
+@media (min-width:1000px){
+  .nav{background:var(--brand);border-right:0}
+  .nav-marca{color:#fff}
+  .nav button{color:var(--brand-muted)}
+  .nav button:hover{background:var(--brand-2);color:#fff}
+  .nav button[aria-current="page"]{background:var(--accent);color:#fff}
+  .faixa{padding:1.6rem 1.6rem 1.4rem}
+  .faixa .numeros{grid-template-columns:repeat(4,1fr)}
+  #tela-inicio>.faixa{grid-column:1/-1}
+}
+
+/* ===== ocupar toda a tela, com o mesmo ritmo de espaços ===== */
+.app{max-width:none}
+@media (min-width:640px){ .app{padding-left:1.6rem;padding-right:1.6rem} }
+@media (min-width:1000px){
+  .app{max-width:none;padding:.8rem 2rem 2.4rem}
+  .topo{justify-content:flex-end}
+  #tela-inicio{grid-template-columns:minmax(0,1fr) clamp(300px,26vw,400px);column-gap:1.6rem}
+  #lista-hoje{grid-template-columns:repeat(auto-fill,minmax(310px,1fr));align-items:stretch}
+  #lista-hoje .cartao{display:flex;flex-direction:column}
+  #lista-hoje .cartao .btn-zap{margin-top:auto}
+  #lista-hoje .cartao .balao{flex:1}
+  #tela-conversas .duas{grid-template-columns:clamp(320px,28vw,420px) minmax(0,1fr)}
+  #tela-conversas .caixa{max-height:calc(100vh - 9rem);overflow:auto}
+  #tela-conversas .chat{height:calc(100vh - 9rem);min-height:0}
+  .msgs{max-height:none;min-height:0}
+  .estudio{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto 1fr}
+  .estudio .previa{grid-row:1/span 2;grid-column:2;position:sticky;top:1rem}
+  .produtos{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+  #tela-clientes{max-width:none}
+  #lista-clientes{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:0 1rem;padding:0 .4rem}
+  #lista-clientes li+li{border-top:0}
+  #lista-clientes li{border-bottom:1px solid var(--border)}
+  #tela-clientes .acoes-cli{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:end}
+  #tela-clientes .acoes-cli .btn{width:auto;padding:0 1.6rem;margin:0}
+  #tela-clientes .acoes-cli .busca{margin:0}
+  #tela-ajustes{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+}
+@media (min-width:1500px){ #tela-ajustes{grid-template-columns:repeat(3,1fr)} }
+
+
+.nav-rodape{display:none}
+@media (max-width:639px){
+  .topo .avatar{display:none} .coluna{min-height:0}
+  .produtos{grid-template-columns:repeat(3,1fr)}
+  .previa .dupla{grid-template-columns:1fr}
+}
+@media (min-width:1000px){
+  .topo{display:none}
+  .app{padding-top:1.4rem}
+  .faixa{margin-top:0}
+  .nav{display:flex;flex-direction:column}
+  .nav-rodape{display:flex;flex-direction:column;gap:.8rem;margin-top:auto;padding:1rem .6rem .2rem;border-top:1px solid var(--brand-2)}
+  .nav ul{width:100%}
+  .nav-marca{padding-left:.9rem}
+  .nav-rodape{padding-left:0;padding-right:0}
+  .nav-rodape .zap-status{align-self:stretch;justify-content:flex-start;background:var(--brand-2);color:#9ff0bb;white-space:nowrap;padding:.5rem .9rem;border-radius:10px}
+  .quem-nav{padding-left:.4rem}
+  #tela-conversas .caixa{height:calc(100vh - 9rem)}
+  .quem-nav{display:flex;align-items:center;gap:.6rem;color:#fff;font-weight:600;font-size:.92rem;line-height:1.2}
+  .quem-nav small{color:var(--brand-muted);font-weight:400}
+  #lista-hoje{display:block;columns:310px;column-gap:1rem}
+  #lista-hoje .cartao{break-inside:avoid;display:block;margin:0 0 1rem}
+}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 </head>
@@ -292,12 +408,11 @@ textarea.balao{width:100%;border:1px solid var(--control);min-height:7rem;resize
 
   <main>
     <section class="tela" id="tela-inicio" aria-labelledby="t-ini">
-      <div class="topo-tela"><h1 id="t-ini"></h1><p class="sub" id="data-hoje"></p></div>
-      <dl class="numeros" id="numeros"></dl>
+      <div class="faixa"><h1 id="t-ini"></h1><p class="sub" id="data-hoje"></p><dl class="numeros" id="numeros"></dl></div>
       <div class="cab"><h2>Para fazer hoje</h2><span id="contagem"></span></div>
       <div id="lista-hoje"></div>
       <aside class="lado">
-        <div class="pontos" id="pontos"></div>
+        <div class="painel-jr"><h2>Vendas, pontos e loja</h2><p>Os números oficiais ficam no seu painel Jan Rosê. Aqui cuidamos das suas clientes e conversas.</p><a class="btn btn-linha" href="https://janrose.digital/distribuidor" target="_blank" rel="noopener">Abrir meu painel Jan Rosê</a></div>
         <div class="bloco" id="resumo-funil"></div>
       </aside>
     </section>
@@ -326,7 +441,7 @@ textarea.balao{width:100%;border:1px solid var(--control);min-height:7rem;resize
           <label class="aceite"><input type="checkbox" id="cri-preco" checked><span>Mostrar o preço</span></label>
         </div>
         <div class="previa">
-          <div class="formato" role="group" aria-label="Formato"><button data-f="feed" aria-pressed="true">Feed e conversa</button><button data-f="status" aria-pressed="false">Status</button></div>
+          <div class="formato" role="group" aria-label="Formato"><button data-f="feed" aria-pressed="true">Feed</button><button data-f="status" aria-pressed="false">Status</button></div>
           <div class="quadro" id="cri-quadro"><p class="sub">Montando o criativo…</p></div>
           <div class="dupla"><button class="btn btn-zap" id="cri-mandar"></button><button class="btn btn-linha" id="cri-salvar">Salvar imagem</button></div>
           <p class="sub" id="cri-quantas" style="text-align:center;margin-top:.5rem"></p>
@@ -336,8 +451,7 @@ textarea.balao{width:100%;border:1px solid var(--control);min-height:7rem;resize
 
     <section class="tela" id="tela-clientes" aria-labelledby="t-cli" hidden>
       <div class="topo-tela"><h1 id="t-cli">Clientes</h1><p class="sub" id="cli-total"></p></div>
-      <button class="btn btn-acento" style="margin-top:1rem" id="nova-cliente">Cadastrar cliente</button>
-      <label><span class="so-leitor">Procurar cliente</span><input class="busca" id="busca" type="search" placeholder="Procurar pelo nome"></label>
+      <div class="acoes-cli" style="margin-top:1rem"><label><span class="so-leitor">Procurar cliente</span><input class="busca" id="busca" type="search" placeholder="Procurar pelo nome"></label><button class="btn btn-acento" id="nova-cliente">Cadastrar cliente</button></div>
       <ul class="lista" id="lista-clientes"></ul>
     </section>
 
@@ -351,6 +465,14 @@ textarea.balao{width:100%;border:1px solid var(--control);min-height:7rem;resize
           <ol class="passos"><li>No celular, abra o WhatsApp.</li><li>Toque em <b>Aparelhos conectados</b>.</li><li>Aponte a câmera para este quadrado.</li></ol>
         </div>
         <p class="sub" style="margin-top:.7rem">As mensagens continuam no seu celular. O VendaFacily só ajuda a organizar e responder.</p>
+      </div>
+      <div class="bloco">
+        <h2>Cores do app</h2>
+        <div class="temas" role="group" aria-label="Cores do app">
+          <button data-tema="berinjela" aria-pressed="true"><i><b style="background:#24133a"></b><b style="background:#874be1"></b><b style="background:#fbf9f6"></b></i>Berinjela</button>
+          <button data-tema="ameixa" aria-pressed="false"><i><b style="background:#2d0e2b"></b><b style="background:#e8335f"></b><b style="background:#fff6f2"></b></i>Ameixa</button>
+          <button data-tema="esmeralda" aria-pressed="false"><i><b style="background:#0c3a31"></b><b style="background:#e9476a"></b><b style="background:#f2faf6"></b></i>Esmeralda</button>
+        </div>
       </div>
       <div class="bloco">
         <h2>Tamanho da letra</h2>
@@ -387,6 +509,7 @@ textarea.balao{width:100%;border:1px solid var(--control);min-height:7rem;resize
     <li><button data-tela="clientes"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></svg>Clientes</button></li>
     <li class="so-pc"><button data-tela="ajustes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>Ajustes</button></li>
   </ul>
+  <div class="nav-rodape"><button class="zap-status" data-ir="ajustes"><i></i>WhatsApp conectado</button><span class="quem-nav"><span class="avatar" style="background:#f2eafd;color:#4c2391">L</span><span>Lúcia<br><small>Plano mensal</small></span></span></div>
 </nav>
 
 <div class="veu" id="veu"></div>
